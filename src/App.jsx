@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaInstagram, FaFacebook, FaTelegram, FaTiktok, FaSearch, FaGlobe, FaGraduationCap, FaHandsHelping, FaShoppingCart, FaIndustry, FaExclamationTriangle, FaCheckCircle, FaSync } from 'react-icons/fa';
+import { FaInstagram, FaFacebook, FaTelegram, FaTiktok, FaSearch, FaGlobe, FaGraduationCap, FaHandsHelping, FaShoppingCart, FaIndustry, FaExclamationTriangle, FaCheckCircle, FaSync, FaChartPie, FaFilter, FaLightbulb, FaPlay } from 'react-icons/fa';
 import './index.css';
 
 const questions = [
@@ -92,7 +92,7 @@ const questions = [
 ];
 
 function App() {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState('intro');
   const [answers, setAnswers] = useState({
     isOwner: '',
     hasCRM: '',
@@ -130,7 +130,7 @@ function App() {
   };
 
   const isCurrentStepValid = () => {
-    if (currentStep === 'results') return true;
+    if (currentStep === 'intro' || currentStep === 'results') return true;
     const currentQ = questions[currentStep];
     const val = answers[currentQ.id];
     return val && val.toString().trim() !== '';
@@ -185,6 +185,34 @@ function App() {
       cplBenchmark
     };
   };
+
+  const renderIntro = () => (
+    <div className="glass-panel animate-fade-in" style={{textAlign: 'center', padding: '3rem 1.5rem'}}>
+      <h1>Marketing & Byudjet <span className="title-gradient">Auditi</span></h1>
+      <p className="subtitle" style={{maxWidth: '500px', margin: '0 auto 3rem auto'}}>
+        9 ta savolga javob bering va biznesingiz uchun optimal byudjet hamda strategiyani tez va aniq aniqlang.
+      </p>
+
+      <div className="features-grid">
+        <div className="feature-card">
+          <div className="feature-icon"><FaChartPie /></div>
+          <div className="feature-text">Moliyaviy tahlil</div>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon"><FaFilter /></div>
+          <div className="feature-text">Funnel hisob-kitob</div>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon"><FaLightbulb /></div>
+          <div className="feature-text">Aniq tavsiyalar</div>
+        </div>
+      </div>
+
+      <button className="btn btn-primary" style={{marginTop: '3.5rem', width: 'auto', padding: '1rem 3rem'}} onClick={() => setCurrentStep(0)}>
+        Auditni boshlash <FaPlay style={{marginLeft: '0.75rem', fontSize: '0.9rem'}} />
+      </button>
+    </div>
+  );
 
   const renderQuestionnaire = () => {
     const q = questions[currentStep];
@@ -371,7 +399,7 @@ function App() {
               isOwner: '', hasCRM: '', hasSalesDept: '', socialMediaState: '',
               niche: '', adPlatform: '', incomeGoal: '', avgCheck: '', salesConv: ''
             });
-            setCurrentStep(0);
+            setCurrentStep('intro');
           }}
         >
           <FaSync /> Boshidan boshlash
@@ -382,7 +410,7 @@ function App() {
 
   return (
     <div className="app-container">
-      {currentStep !== 'results' ? renderQuestionnaire() : renderResults()}
+      {currentStep === 'intro' ? renderIntro() : currentStep !== 'results' ? renderQuestionnaire() : renderResults()}
     </div>
   );
 }
