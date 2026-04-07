@@ -363,8 +363,8 @@ function App() {
           </div>
         </div>
 
-        {/* Ogohlantirishlar */}
-        {res.expectedLossPct > 0 && (
+        {/* Ogohlantirishlar yoki Xursandchilik */}
+        {res.expectedLossPct > 0 ? (
           <div className="alert alert-danger">
             <div className="alert-icon"><FaExclamationTriangle /></div>
             <div className="alert-content">
@@ -374,6 +374,14 @@ function App() {
               <p style={{ marginTop: '0.5rem' }}>
                 Sizda tizim bo‘lmagani uchun real budjet o'rtacha {res.expectedLossPct}% ga qimmatroq tushishi va tahminan <strong className="text-danger">${Math.round(res.realOptBudget).toLocaleString()}</strong> gacha yetishi mumkin!
               </p>
+            </div>
+          </div>
+        ) : (
+          <div className="alert alert-success">
+            <div className="alert-icon"><FaCheckCircle /></div>
+            <div className="alert-content">
+              <span className="alert-title text-success">Biznes tizimi mukammal holatda!</span>
+              <p>✅ Sizda CRM va Sotuv bo'limi to'g'ri yo'lga qo'yilgani sababli mijozlar yo'qotilmaydi va byudjetga samaradorlik jarimasi hisoblanmaydi (0%).</p>
             </div>
           </div>
         )}
